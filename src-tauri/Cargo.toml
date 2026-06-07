@@ -1,0 +1,29 @@
+[package]
+name = "agent-halo"
+version = "0.1.0"
+description = "A cross-platform control center for AI agents"
+authors = ["AgentHalo contributors"]
+license = "MIT"
+repository = "https://github.com/agent-halo/agent-halo"
+edition = "2024"
+rust-version = "1.96"
+
+[lib]
+name = "agent_halo_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+keyring = "3"
+rusqlite = { version = "0.37", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = ["macos-private-api", "tray-icon"] }
+tauri-plugin-autostart = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-opener = "2"
+thiserror = "2"
