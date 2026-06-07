@@ -35,7 +35,7 @@ jobs:
           tagName: ${{ github.ref_name }}
           releaseName: AgentHalo ${{ github.ref_name }}
           releaseBody: Unsigned test builds. See the release guide for signing requirements.
-          releaseDraft: true
+          releaseDraft: false
           prerelease: false
 
   checksums:
@@ -51,4 +51,4 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: artifacts/SHA256SUMS.txt
-          draft: true
+          draft: false

@@ -8,6 +8,8 @@ const SECRET_KEYS: &[&str] = &[
 ];
 
 pub fn redact_text(input: &str) -> String {
+    let home = std::env::var("HOME").ok().filter(|value| !value.is_empty());
+
     input
         .lines()
         .map(|line| {
@@ -21,10 +23,14 @@ pub fn redact_text(input: &str) -> String {
                 }
                 return "[REDACTED]".into();
             }
-            line.replace(std::env::var("HOME").as_deref().unwrap_or(""), "~")
+            redact_home(line, home.as_deref())
         })
         .collect::<Vec<_>>()
         .join("\n")
+}
+
+fn redact_home(line: &str, home: Option<&str>) -> String {
+    home.map_or_else(|| line.to_string(), |value| line.replace(value, "~"))
 }
 
 #[cfg(test)]
@@ -37,5 +43,10 @@ mod tests {
         assert!(!value.contains("Bearer secret"));
         assert!(!value.contains("API_KEY=secret"));
         assert!(value.contains("model: demo"));
+    }
+
+    #[test]
+    fn preserves_text_without_a_home_directory() {
+        assert_eq!(redact_home("model: demo", None), "model: demo");
     }
 }

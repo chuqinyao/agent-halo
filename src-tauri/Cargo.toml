@@ -1,10 +1,10 @@
 [package]
 name = "agent-halo"
-version = "0.1.0"
+version = "0.1.1"
 description = "A cross-platform control center for AI agents"
 authors = ["AgentHalo contributors"]
 license = "MIT"
-repository = "https://github.com/agent-halo/agent-halo"
+repository = "https://github.com/chuqinyao/agent-halo"
 edition = "2024"
 rust-version = "1.96"
 
